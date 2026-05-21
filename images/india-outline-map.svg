@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 900" width="800" height="900">
+  <defs>
+    <linearGradient id="bg" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0%" stop-color="#f8fbff"/>
+      <stop offset="100%" stop-color="#e8f3ff"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="900" fill="url(#bg)"/>
+
+  <g transform="translate(55 28)">
+    <path
+      d="M286 63
+         L333 43 L389 47 L442 67 L487 95 L534 127 L572 165 L608 211
+         L631 247 L653 283 L655 316 L638 340 L642 366 L634 396 L615 421
+         L590 446 L575 476 L555 506 L532 536 L513 574 L498 611 L481 655
+         L463 702 L439 748 L419 789 L402 826 L384 847 L368 839 L356 807
+         L348 771 L339 739 L323 708 L306 680 L287 645 L267 604 L249 562
+         L234 519 L220 484 L200 447 L180 410 L166 369 L165 331 L173 298
+         L186 272 L201 244 L217 207 L231 172 L247 139 L262 106 Z"
+      fill="#d9e7bc"
+      stroke="#1f2937"
+      stroke-width="5"
+      stroke-linejoin="round"
+    />
+
+    <path
+      d="M651 311
+         L683 296 L716 302 L737 321 L739 342 L722 356 L690 362 L661 356 L642 344"
+      fill="#d9e7bc"
+      stroke="#1f2937"
+      stroke-width="5"
+      stroke-linejoin="round"
+    />
+
+    <path d="M384 847 L395 868 L410 853" fill="none" stroke="#1f2937" stroke-width="5" stroke-linecap="round"/>
+
+    <path d="M243 137 L572 162" stroke="#aac08b" stroke-width="3"/>
+    <path d="M189 256 L654 285" stroke="#aac08b" stroke-width="3"/>
+    <path d="M171 391 L616 420" stroke="#aac08b" stroke-width="3"/>
+    <path d="M213 520 L560 536" stroke="#aac08b" stroke-width="3"/>
+    <path d="M260 639 L506 652" stroke="#aac08b" stroke-width="3"/>
+    <path d="M332 48 L384 846" stroke="#aac08b" stroke-width="3"/>
+
+    <g font-family="Arial, sans-serif" fill="#0f172a">
+      <circle cx="386" cy="214" r="15" fill="#d7263d"/>
+      <text x="411" y="220" font-size="22">Delhi</text>
+
+      <circle cx="331" cy="448" r="18" fill="#1f9d55"/>
+      <text x="358" y="454" font-size="22">Maharashtra</text>
+
+      <circle cx="337" cy="596" r="18" fill="#0f8ec7"/>
+      <text x="364" y="602" font-size="22">Karnataka</text>
+
+      <circle cx="392" cy="748" r="18" fill="#ea6a1d"/>
+      <text x="419" y="754" font-size="22">Tamil Nadu</text>
+    </g>
+  </g>
+
+  <text x="64" y="58" font-size="30" font-family="Arial, sans-serif" fill="#0f172a">India Map With Boundary</text>
+</svg>

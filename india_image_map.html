@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>India Image Map</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f8ff;
+      color: #1f2937;
+      padding: 20px;
+    }
+
+    .container {
+      width: min(1100px, 100%);
+      margin: 0 auto;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .note {
+      text-align: center;
+      margin-bottom: 18px;
+      color: #374151;
+    }
+
+    .map-wrapper {
+      background: #ffffff;
+      border: 1px solid #cfe0ff;
+      border-radius: 12px;
+      padding: 16px;
+      overflow-x: auto;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
+    }
+
+    .india-map {
+      display: block;
+      margin: 0 auto;
+      width: 654px;
+      max-width: 100%;
+      height: auto;
+      border: 2px solid #bfd8ff;
+      border-radius: 10px;
+      background: #eef6ff;
+    }
+
+    .hover-state {
+      margin-top: 14px;
+      text-align: center;
+      font-weight: 700;
+      color: #1d4ed8;
+      min-height: 24px;
+    }
+
+    .details-panel {
+      margin-top: 20px;
+      background: #ffffff;
+      border-left: 6px solid #2563eb;
+      border-radius: 10px;
+      padding: 16px;
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.06);
+    }
+
+    .details-panel h2 {
+      color: #1d4ed8;
+      margin-bottom: 8px;
+    }
+
+    .details-panel p + p {
+      margin-top: 6px;
+    }
+
+    .state-list {
+      margin-top: 20px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .state-card {
+      background: #ffffff;
+      border-left: 6px solid #2563eb;
+      border-radius: 10px;
+      padding: 12px;
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.06);
+    }
+
+    .state-card h3 {
+      color: #1d4ed8;
+      margin-bottom: 6px;
+    }
+
+    .state-card p + p {
+      margin-top: 4px;
+    }
+
+    @media (max-width: 700px) {
+      .state-list {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+  <script>
+    const stateData = {
+      delhi: {
+        name: "Delhi",
+        capital: "New Delhi",
+        knownFor: "India Gate, Red Fort and Parliament area."
+      },
+      maharashtra: {
+        name: "Maharashtra",
+        capital: "Mumbai",
+        knownFor: "Financial hub of India and Bollywood."
+      },
+      karnataka: {
+        name: "Karnataka",
+        capital: "Bengaluru",
+        knownFor: "IT industry, Mysore heritage and coffee regions."
+      },
+      "tamil-nadu": {
+        name: "Tamil Nadu",
+        capital: "Chennai",
+        knownFor: "Temples, classical arts and major industries."
+      }
+    };
+
+    function showHover(stateName) {
+      document.getElementById("hover-state").textContent = "State: " + stateName;
+    }
+
+    function clearHover() {
+      document.getElementById("hover-state").textContent = "Hover on a marked state in the map.";
+    }
+
+    function showInfo(stateKey) {
+      const state = stateData[stateKey];
+
+      if (!state) {
+        return false;
+      }
+
+      document.getElementById("selected-state").textContent = state.name;
+      document.getElementById("selected-capital").textContent = state.capital;
+      document.getElementById("selected-known-for").textContent = state.knownFor;
+      return false;
+    }
+
+    function resizeImageMap() {
+      const image = document.querySelector(".india-map");
+      const areas = document.querySelectorAll("map[name='india-map'] area");
+
+      if (!image || !image.naturalWidth) {
+        return;
+      }
+
+      const scaleX = image.clientWidth / image.naturalWidth;
+      const scaleY = image.clientHeight / image.naturalHeight;
+
+      areas.forEach((area) => {
+        const originalCoords = area.dataset.coords.split(",").map(Number);
+        const resizedCoords = originalCoords.map((value, index) => {
+          if (area.shape.toLowerCase() === "circle") {
+            if (index === 2) {
+              return Math.round(value * Math.min(scaleX, scaleY));
+            }
+            return Math.round(value * (index % 2 === 0 ? scaleX : scaleY));
+          }
+
+          return Math.round(value * (index % 2 === 0 ? scaleX : scaleY));
+        });
+
+        area.coords = resizedCoords.join(",");
+      });
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      const areas = document.querySelectorAll("map[name='india-map'] area");
+
+      areas.forEach((area) => {
+        area.addEventListener("mouseenter", () => showHover(area.alt));
+        area.addEventListener("mouseleave", clearHover);
+        area.addEventListener("focus", () => showHover(area.alt));
+        area.addEventListener("blur", clearHover);
+        area.addEventListener("click", (event) => {
+          event.preventDefault();
+          showInfo(area.dataset.state);
+        });
+      });
+
+      clearHover();
+      showInfo("delhi");
+      resizeImageMap();
+    });
+
+    window.addEventListener("resize", resizeImageMap);
+  </script>
+</head>
+<body>
+  <div class="container">
+    <h1>India Image Map</h1>
+    <p class="note">Hover over a marked state and click it to show the state details.</p>
+
+    <div class="map-wrapper">
+      <img
+        class="india-map"
+        src="images/indian-tide-gauge.jpg"
+        alt="India map with marked states"
+        usemap="#india-map"
+        width="654"
+        height="494"
+      />
+
+      <map name="india-map">
+        <area
+          shape="circle"
+          coords="252,102,14"
+          data-coords="252,102,14"
+          data-state="delhi"
+          href="#"
+          alt="Delhi"
+          title="Delhi"
+        />
+        <area
+          shape="circle"
+          coords="190,292,16"
+          data-coords="190,292,16"
+          data-state="maharashtra"
+          href="#"
+          alt="Maharashtra"
+          title="Maharashtra"
+        />
+        <area
+          shape="circle"
+          coords="205,364,24"
+          data-coords="205,364,24"
+          data-state="karnataka"
+          href="#"
+          alt="Karnataka"
+          title="Karnataka"
+        />
+        <area
+          shape="circle"
+          coords="258,427,16"
+          data-coords="258,427,16"
+          data-state="tamil-nadu"
+          href="#"
+          alt="Tamil Nadu"
+          title="Tamil Nadu"
+        />
+      </map>
+
+      <p id="hover-state" class="hover-state">Hover on a marked state in the map.</p>
+    </div>
+
+    <section class="details-panel">
+      <h2 id="selected-state">Delhi</h2>
+      <p><strong>Capital:</strong> <span id="selected-capital">New Delhi</span></p>
+      <p><strong>Known For:</strong> <span id="selected-known-for">India Gate, Red Fort and Parliament area.</span></p>
+    </section>
+
+    <section class="state-list">
+      <article class="state-card">
+        <h3>Delhi</h3>
+        <p><strong>Capital:</strong> New Delhi</p>
+        <p><strong>Known For:</strong> Political capital of India.</p>
+      </article>
+
+      <article class="state-card">
+        <h3>Maharashtra</h3>
+        <p><strong>Capital:</strong> Mumbai</p>
+        <p><strong>Known For:</strong> Financial hub and Bollywood.</p>
+      </article>
+
+      <article class="state-card">
+        <h3>Karnataka</h3>
+        <p><strong>Capital:</strong> Bengaluru</p>
+        <p><strong>Known For:</strong> IT sector and Mysore heritage.</p>
+      </article>
+
+      <article class="state-card">
+        <h3>Tamil Nadu</h3>
+        <p><strong>Capital:</strong> Chennai</p>
+        <p><strong>Known For:</strong> Temples, arts and industries.</p>
+      </article>
+    </section>
+  </div>
+</body>
+</html>

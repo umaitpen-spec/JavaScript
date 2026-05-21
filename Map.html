@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>India Map Image Map</title>
+
+<style>
+    body {
+        font-family: Arial;
+        text-align: center;
+        background: #f5f5f5;
+    }
+
+    h2 {
+        color: #333;
+    }
+
+    .info-box {
+        margin-top: 20px;
+        padding: 15px;
+        background: white;
+        border: 1px solid #ccc;
+        width: 300px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    img {
+        max-width: 600px;
+        border: 2px solid #333;
+    }
+</style>
+
+<script>
+    function showInfo(state) {
+        const data = {
+            tamilnadu: "Tamil Nadu: Capital - Chennai, Known for temples & IT.",
+            maharashtra: "Maharashtra: Capital - Mumbai, Financial hub of India.",
+            karnataka: "Karnataka: Capital - Bangalore, Silicon Valley of India.",
+            delhi: "Delhi: राजधानी, Political capital of India."
+        };
+
+        document.getElementById("info").innerText = data[state];
+    }
+</script>
+
+</head>
+
+<body>
+
+<h2>India Map - Click on States</h2>
+
+<!-- Use any India map image -->
+<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/India_states_and_UTs_map.svg/600px-India_states_and_UTs_map.svg.png" usemap="#india-map">
+
+<map name="india-map">
+
+    <!-- Coordinates are approximate -->
+
+    <!-- Tamil Nadu -->
+    <area shape="poly" coords="370,470,390,500,420,490,400,450"
+          href="#" onclick="showInfo('tamilnadu')">
+
+    <!-- Maharashtra -->
+    <area shape="poly" coords="250,300,300,320,280,360,240,340"
+          href="#" onclick="showInfo('maharashtra')">
+
+    <!-- Karnataka -->
+    <area shape="poly" coords="300,380,330,400,310,440,280,420"
+          href="#" onclick="showInfo('karnataka')">
+
+    <!-- Delhi -->
+    <area shape="circle" coords="320,180,10"
+          href="#" onclick="showInfo('delhi')">
+
+</map>
+
+<div class="info-box" id="info">
+    Click on a state to see details.
+</div>
+
+</body>
+</html>

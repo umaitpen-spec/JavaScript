@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Loop Calculator</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            margin-top: 50px;
+        }
+        input, select, button {
+            padding: 10px;
+            margin: 5px;
+        }
+        #output {
+            margin-top: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Calculator using Loops</h2>
+
+<select id="loopType">
+    <option value="for">For Loop</option>
+    <option value="while">While Loop</option>
+    <option value="do">Do-While Loop</option>
+</select>
+
+<br>
+
+<input type="number" id="num1" placeholder="Enter first number">
+<input type="number" id="num2" placeholder="Enter second number">
+
+<br>
+
+<select id="operation">
+    <option value="+">+</option>
+    <option value="-">-</option>
+    <option value="*">*</option>
+    <option value="/">/</option>
+</select>
+
+<br>
+
+<button onclick="runCalculator()">Run</button>
+<button onclick="stopLoop()">Stop</button>
+
+<div id="output"></div>
+
+<script>
+let running = false;
+
+function calculate(a, b, op) {
+    if (op === "+") return a + b;
+    if (op === "-") return a - b;
+    if (op === "*") return a * b;
+    if (op === "/") return b !== 0 ? a / b : "Cannot divide by zero";
+    return "Invalid";
+}
+
+function runCalculator() {
+    let type = document.getElementById("loopType").value;
+    let a = Number(document.getElementById("num1").value);
+    let b = Number(document.getElementById("num2").value);
+    let op = document.getElementById("operation").value;
+    let output = document.getElementById("output");
+
+    running = true;
+    output.innerHTML = "";
+
+    // FOR LOOP
+    if (type === "for") {
+        for (let i = 0; i < 5 && running; i++) {
+            let res = calculate(a, b, op);
+            output.innerHTML += "For Loop Result " + (i+1) + ": " + res + "<br>";
+        }
+    }
+
+    // WHILE LOOP
+    else if (type === "while") {
+        let i = 0;
+        while (i < 5 && running) {
+            let res = calculate(a, b, op);
+            output.innerHTML += "While Loop Result " + (i+1) + ": " + res + "<br>";
+            i++;
+        }
+    }
+
+    // DO-WHILE LOOP
+    else if (type === "do") {
+        let i = 0;
+        do {
+            if (!running) break;
+            let res = calculate(a, b, op);
+            output.innerHTML += "Do-While Result " + (i+1) + ": " + res + "<br>";
+            i++;
+        } while (i < 5);
+    }
+}
+
+function stopLoop() {
+    running = false;
+}
+</script>
+
+</body>
+</html>

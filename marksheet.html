@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Marksheet</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 20px;
+        background: #eee;
+        font-family: "Times New Roman", serif;
+    }
+
+    .sheet {
+        width: 900px;
+        margin: auto;
+        background: #fff;
+        border: 3px solid #a45b1f;
+        padding: 20px;
+        position: relative;
+    }
+
+    /* Watermark */
+    .sheet::before {
+        content: "AIIFTSM AIIFTSM AIIFTSM AIIFTSM AIIFTSM";
+        position: absolute;
+        top: 40%;
+        left: 10%;
+        font-size: 40px;
+        color: rgba(165, 100, 40, 0.08);
+        transform: rotate(-30deg);
+        white-space: nowrap;
+    }
+
+    .header {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+        text-align: left;
+        color: #7a2d00;
+    }
+
+    .header img {
+        width: 80px;
+        height: 80px;
+        object-fit: contain;
+    }
+
+    .header-text {
+        text-align: center;
+    }
+
+    .header h2 {
+        margin: 5px 0;
+        font-size: 20px;
+    }
+
+    .header h3 {
+        margin: 5px 0;
+        font-size: 18px;
+    }
+
+    .section-title {
+        text-align: center;
+        font-weight: bold;
+        font-size: 18px;
+        margin-top: 10px;
+        border-top: 1px solid #a45b1f;
+        border-bottom: 1px solid #a45b1f;
+        padding: 5px;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 10px;
+    }
+
+    td, th {
+        border: 1px solid #a45b1f;
+        padding: 6px;
+        font-size: 13px;
+    }
+
+    th {
+        background: #f3e2cf;
+    }
+
+    .info td {
+        height: 40px;
+    }
+
+    .center {
+        text-align: center;
+    }
+
+    .right {
+        text-align: right;
+    }
+
+    .footer {
+        margin-top: 15px;
+        font-size: 14px;
+    }
+
+    .footer-row {
+        display: flex;
+        justify-content: space-between;
+        border-top: 1px solid #a45b1f;
+        padding: 5px 0;
+    }
+
+    .sign {
+        margin-top: 40px;
+        display: flex;
+        justify-content: space-between;
+    }
+
+    .small {
+        font-size: 12px;
+    }
+</style>
+
+</head>
+
+<body>
+
+<div class="sheet">
+
+    <!-- Header -->
+    <div class="header">
+        <img src="logo.png" alt="Institute logo">
+        <div class="header-text">
+            <h2>All India Institute of Fire Engineering and Safety Management</h2>
+            <div class="small">Associated with Technical and Paramedical Education Council</div>
+            <div class="small">An Autonomous Institute Recognized by Government of India</div>
+        </div>
+    </div>
+
+    <div class="section-title">Annual Statement of Marks</div>
+
+    <!-- Candidate Info -->
+    <table class="info">
+        <tr>
+            <td><b>Name of Candidate</b><br>Candidate Name</td>
+            <td><b>Course</b><br>Diploma in Fire & Safety Management</td>
+        </tr>
+        <tr>
+            <td><b>Registration No.</b><br>123456</td>
+            <td><b>Enrollment No.</b><br>654321</td>
+        </tr>
+        <tr>
+            <td><b>Training Centre</b><br>XYZ Institute</td>
+            <td><b>Centre Code</b><br>DFS012</td>
+        </tr>
+    </table>
+
+    <!-- Marks Table -->
+    <table>
+        <tr>
+            <th rowspan="2">Subject Code</th>
+            <th rowspan="2">Subject Name</th>
+            <th rowspan="2">Max Marks</th>
+            <th colspan="3">Marks Obtained</th>
+        </tr>
+        <tr>
+            <th>Theory</th>
+            <th>Practical</th>
+            <th>Total</th>
+        </tr>
+
+        <tr>
+            <td>DFS012-101</td>
+            <td>Fire Science and Technology</td>
+            <td class="center">100</td>
+            <td class="center">XX</td>
+            <td class="center">00</td>
+            <td class="center">XX</td>
+        </tr>
+
+        <tr>
+            <td>DFS012-102</td>
+            <td>Fire Prevention and Investigation</td>
+            <td class="center">100</td>
+            <td class="center">XX</td>
+            <td class="center">00</td>
+            <td class="center">XX</td>
+        </tr>
+
+        <tr>
+            <td>DFS012-103</td>
+            <td>Fire Protection and Survey</td>
+            <td class="center">100</td>
+            <td class="center">XX</td>
+            <td class="center">00</td>
+            <td class="center">XX</td>
+        </tr>
+
+        <tr>
+            <td>DFS012-104</td>
+            <td>Fire Extinction and Control</td>
+            <td class="center">100</td>
+            <td class="center">XX</td>
+            <td class="center">00</td>
+            <td class="center">XX</td>
+        </tr>
+
+        <tr>
+            <td>DFS012-105</td>
+            <td>Industrial Safety Management</td>
+            <td class="center">100</td>
+            <td class="center">XX</td>
+            <td class="center">00</td>
+            <td class="center">XX</td>
+        </tr>
+
+        <tr>
+            <td>DFS012-106</td>
+            <td>Practical I</td>
+            <td class="center">100</td>
+            <td class="center">XX</td>
+            <td class="center">00</td>
+            <td class="center">XX</td>
+        </tr>
+
+        <tr>
+            <td>DFS012-107</td>
+            <td>Practical II</td>
+            <td class="center">100</td>
+            <td class="center">XX</td>
+            <td class="center">00</td>
+            <td class="center">XX</td>
+        </tr>
+
+        <tr>
+            <td>DFS012-108</td>
+            <td>Practical III</td>
+            <td class="center">100</td>
+            <td class="center">XX</td>
+            <td class="center">00</td>
+            <td class="center">XX</td>
+        </tr>
+    </table>
+
+    <!-- Footer Info -->
+    <div class="footer">
+        <div class="footer-row">
+            <div><b>Total Marks:</b> 000</div>
+            <div><b>Result:</b> PASS</div>
+        </div>
+
+        <div class="footer-row">
+            <div><b>Percentage:</b> 00.00%</div>
+            <div><b>Month & Year:</b> May 2020</div>
+        </div>
+    </div>
+
+    <!-- Signature -->
+    <div class="sign">
+        <div>Date: __/__/____</div>
+        <div>Controller of Examination</div>
+    </div>
+
+</div>
+
+</body>
+</html>

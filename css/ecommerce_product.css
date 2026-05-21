@@ -1,0 +1,157 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(145deg, #f8fafc, #eef2ff);
+  color: #0f172a;
+  padding: 24px;
+}
+
+.product-page {
+  width: min(1100px, 100%);
+  margin: 0 auto;
+  background: #ffffff;
+  border-radius: 14px;
+  border: 1px solid #e2e8f0;
+  padding: 20px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+}
+
+.main-image {
+  width: 100%;
+  height: 360px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.thumbs {
+  margin-top: 12px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.thumbs img {
+  width: 100%;
+  height: 90px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+}
+
+.brand {
+  color: #0284c7;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.details h1 {
+  font-size: 30px;
+  margin-bottom: 8px;
+}
+
+.rating {
+  color: #475569;
+  margin-bottom: 14px;
+}
+
+.price {
+  font-size: 28px;
+  font-weight: 800;
+  color: #16a34a;
+  margin-bottom: 12px;
+}
+
+.old-price {
+  font-size: 18px;
+  color: #94a3b8;
+  text-decoration: line-through;
+  margin-left: 8px;
+}
+
+.discount {
+  font-size: 14px;
+  color: #fff;
+  background: #dc2626;
+  padding: 3px 8px;
+  border-radius: 999px;
+  margin-left: 8px;
+}
+
+.desc {
+  margin-bottom: 14px;
+}
+
+.specs {
+  padding-left: 18px;
+  margin-bottom: 20px;
+}
+
+.specs li + li {
+  margin-top: 6px;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+}
+
+.btn {
+  border: none;
+  border-radius: 8px;
+  padding: 11px 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cart {
+  background: #f59e0b;
+  color: #111827;
+}
+
+.buy {
+  background: #2563eb;
+  color: #fff;
+}
+
+.reviews {
+  width: min(1100px, 100%);
+  margin: 18px auto 0;
+}
+
+.reviews h2 {
+  margin-bottom: 12px;
+}
+
+.review-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 14px;
+}
+
+.review-card + .review-card {
+  margin-top: 10px;
+}
+
+.stars {
+  color: #f59e0b;
+  margin: 3px 0 8px;
+}
+
+@media (max-width: 900px) {
+  .product-page {
+    grid-template-columns: 1fr;
+  }
+
+  .main-image {
+    height: 300px;
+  }
+}

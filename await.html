@@ -1,0 +1,113 @@
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Async Await Demo</title>
+</head>
+
+<body>
+
+<div class="card">
+  <h3>Promise Chain ->Async Await</h3>
+  <pre id="output">Click run</pre>
+  <button onclick="runChain()">Run</button>
+</div>
+
+<script>
+function log(message) {
+  const output = document.getElementById("output");
+  output.textContent += message + "\n";
+}
+
+async function runChain() {
+  const output = document.getElementById("output");
+  output.textContent = "Running with Ayscn await...\n";
+
+  try {
+
+
+    async function run() {
+      
+  console.log("A");
+  await Promise.resolve();
+  console.log("B");
+}
+run();
+console.log("C");
+    let num = await Promise.resolve(5);
+
+    log("Step 1: " + num);
+    num = num * 2;
+
+    log("Step 2: " + num);
+    num = num + 10;
+
+    log("Final: " + num);
+
+  } catch (err) {
+    log("Error: " + err);
+  } finally {
+    log("Done");
+  }
+}
+
+
+</script>
+
+<style>
+* {
+  box-sizing: border-box;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  display: grid;
+  place-items: center;
+  background: #f5f7fa;
+}
+
+.card {
+  width: 320px;
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+}
+
+h3 {
+  margin: 0 0 12px;
+  font-size: 18px;
+  color: #111827;
+}
+
+#output {
+  background: #f1f5f9;
+  padding: 12px;
+  border-radius: 8px;
+  height: 140px;
+  overflow-y: auto;
+  font-size: 14px;
+  color: #1f2937;
+  margin-bottom: 12px;
+  white-space: pre-line;
+}
+
+button {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  background: #2563eb;
+  color: #fff;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #1d4ed8;
+}
+</style>
+
+</body>
+</html>

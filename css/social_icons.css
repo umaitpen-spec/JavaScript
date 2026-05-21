@@ -1,0 +1,64 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #eef2ff, #ecfeff);
+}
+
+.social-section {
+  width: min(900px, 92%);
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 28px;
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.12);
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 8px;
+  color: #0f172a;
+}
+
+.note {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #475569;
+}
+
+.icons-bar {
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.icon {
+  width: 64px;
+  height: 64px;
+  display: block;
+  text-decoration: none;
+  background-image: url("../images/social-sprite.svg");
+  background-repeat: no-repeat;
+  background-size: 384px 64px;
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.icon:hover {
+  transform: translateY(-3px) scale(1.05);
+  filter: brightness(1.05);
+}
+
+.facebook { background-position: 0 0; }
+.instagram { background-position: -64px 0; }
+.twitter { background-position: -128px 0; }
+.linkedin { background-position: -192px 0; }
+.youtube { background-position: -256px 0; }
+.whatsapp { background-position: -320px 0; }

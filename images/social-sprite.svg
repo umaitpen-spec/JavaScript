@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="384" height="64" viewBox="0 0 384 64">
+  <rect x="0" y="0" width="64" height="64" rx="32" fill="#1877f2"/>
+  <text x="32" y="41" text-anchor="middle" font-size="34" font-family="Arial, sans-serif" font-weight="700" fill="#ffffff">f</text>
+
+  <rect x="64" y="0" width="64" height="64" rx="32" fill="#e1306c"/>
+  <circle cx="96" cy="32" r="14" fill="none" stroke="#ffffff" stroke-width="4"/>
+  <circle cx="96" cy="32" r="4" fill="#ffffff"/>
+  <circle cx="107" cy="21" r="3" fill="#ffffff"/>
+
+  <rect x="128" y="0" width="64" height="64" rx="32" fill="#111827"/>
+  <text x="160" y="40" text-anchor="middle" font-size="28" font-family="Arial, sans-serif" font-weight="700" fill="#ffffff">X</text>
+
+  <rect x="192" y="0" width="64" height="64" rx="32" fill="#0a66c2"/>
+  <text x="224" y="40" text-anchor="middle" font-size="24" font-family="Arial, sans-serif" font-weight="700" fill="#ffffff">in</text>
+
+  <rect x="256" y="0" width="64" height="64" rx="32" fill="#ff0000"/>
+  <polygon points="283,22 283,42 303,32" fill="#ffffff"/>
+
+  <rect x="320" y="0" width="64" height="64" rx="32" fill="#25d366"/>
+  <circle cx="352" cy="32" r="16" fill="none" stroke="#ffffff" stroke-width="4"/>
+  <path d="M345 28 Q349 33 353 36 Q356 34 359 30" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

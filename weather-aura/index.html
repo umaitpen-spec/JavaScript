@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Aura</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="weather-scene" aria-hidden="true">
+        <div class="sun-moon"></div>
+        <div class="cloud one"></div>
+        <div class="cloud two"></div>
+        <div class="rain-field"></div>
+    </div>
+
+    <div class="app">
+        <header>
+            <section class="brand" aria-label="Weather app title">
+                <h1>Weather Aura</h1>
+                <p>Search a city and watch the sky, numbers, and forecast reshape around the moment.</p>
+            </section>
+
+            <section class="search-panel">
+                <form id="weatherForm">
+                    <input id="cityInput" type="search" placeholder="Try Mumbai, London, Tokyo..." autocomplete="off" aria-label="City name">
+                    <button class="search-btn" type="submit">Search</button>
+                    <button class="icon-btn" id="locationBtn" type="button" title="Use my location" aria-label="Use my location">⌖</button>
+                </form>
+                <div class="status" id="status">Loading Bengaluru weather...</div>
+            </section>
+        </header>
+
+        <main>
+            <section class="hero">
+                <div>
+                    <p class="eyebrow" id="countryLabel">Current weather</p>
+                    <div class="place-row">
+                        <h2 class="city" id="cityName">Bengaluru</h2>
+                        <div class="weather-icon" id="weatherIcon" aria-hidden="true">☀</div>
+                    </div>
+                    <div class="temp-wrap">
+                        <div class="temp" id="temperature">--°</div>
+                    </div>
+                    <p class="condition" id="condition">Finding the sky...</p>
+                    <p class="updated" id="updated">Please wait</p>
+                </div>
+
+                <div class="metric-grid">
+                    <div class="metric">
+                        <span>Feels like</span>
+                        <strong id="feelsLike">--°</strong>
+                    </div>
+                    <div class="metric">
+                        <span>Wind</span>
+                        <strong id="wind">-- km/h</strong>
+                    </div>
+                    <div class="metric">
+                        <span>Humidity</span>
+                        <strong id="humidity">--%</strong>
+                    </div>
+                    <div class="metric">
+                        <span>Rain chance</span>
+                        <strong id="rainChance">--%</strong>
+                    </div>
+                </div>
+            </section>
+
+            <aside class="side">
+                <section class="panel">
+                    <h2>Next Hours</h2>
+                    <div class="hourly" id="hourly"></div>
+                </section>
+
+                <section class="panel">
+                    <h2>7 Day Forecast</h2>
+                    <div class="daily-list" id="daily"></div>
+                    <p class="map-note" id="coordinates">Powered by Open-Meteo live weather data.</p>
+                </section>
+            </aside>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

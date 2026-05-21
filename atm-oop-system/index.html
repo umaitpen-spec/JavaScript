@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OOP ATM System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <main class="atm-shell">
+        <section class="screen" aria-label="ATM screen">
+            <div class="top-bar">
+                <span id="bankName">JavaScript Bank</span>
+                <span id="machineId">ATM-0000</span>
+            </div>
+
+            <div class="account-card">
+                <p class="label">Active Account</p>
+                <h1 id="accountHolder">Welcome</h1>
+                <p id="accountType">Select an action below</p>
+            </div>
+
+            <section class="balance-panel">
+                <span>Available Balance</span>
+                <strong id="balance">₹0</strong>
+            </section>
+
+            <section class="message-panel" id="messagePanel">
+                <p id="message">Enter your PIN to begin a secure withdrawal.</p>
+            </section>
+
+            <section class="static-info">
+                <h2>Static ATM Information</h2>
+                <div id="staticInfo"></div>
+            </section>
+        </section>
+
+        <aside class="control-pad" aria-label="ATM controls">
+            <div class="field-group">
+                <label for="pinInput">PIN</label>
+                <input id="pinInput" type="password" inputmode="numeric" maxlength="4" placeholder="4 digit PIN">
+            </div>
+
+            <div class="field-group">
+                <label for="amountInput">Amount</label>
+                <input id="amountInput" type="number" min="100" step="100" placeholder="Withdrawal amount">
+            </div>
+
+            <div class="quick-grid">
+                <button type="button" data-amount="500">₹500</button>
+                <button type="button" data-amount="1000">₹1000</button>
+                <button type="button" data-amount="2000">₹2000</button>
+                <button type="button" data-amount="5000">₹5000</button>
+            </div>
+
+            <div class="actions">
+                <button class="primary" id="withdrawBtn" type="button">Withdraw</button>
+                <button id="balanceBtn" type="button">Check Balance</button>
+                <button id="infoBtn" type="button">Show Static Info</button>
+                <button class="danger" id="resetBtn" type="button">Reset Demo</button>
+            </div>
+
+            <section class="oop-notes">
+                <h2>OOP Concepts Used</h2>
+                <ul>
+                    <li><code>constructor</code> creates account and ATM objects.</li>
+                    <li><code>PremiumAccount extends BankAccount</code>.</li>
+                    <li><code>super()</code> calls the parent constructor.</li>
+                    <li><code>withdraw()</code> is overridden in the child class.</li>
+                    <li><code>static</code> methods display ATM information.</li>
+                </ul>
+            </section>
+        </aside>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

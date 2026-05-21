@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Java Memory Management Seminar</title>
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #111;
+        color: #fff;
+    }
+    .slide {
+        display: none;
+        padding: 60px;
+        height: 100vh;
+        box-sizing: border-box;
+    }
+    .active {
+        display: block;
+    }
+    h1 { color: #00d4ff; }
+    h2 { color: #00ffa6; }
+    ul { line-height: 1.8; }
+    code {
+        background: #222;
+        padding: 5px;
+        border-radius: 5px;
+    }
+    .nav {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+    }
+    button {
+        padding: 10px 15px;
+        margin: 5px;
+        font-size: 16px;
+    }
+</style>
+</head>
+<body>
+
+<!-- Slide 1 -->
+<div class="slide active">
+    <h1>Java Memory Management</h1>
+    <h2>Understanding How Java Handles Memory Efficiently</h2>
+    <p>By: You 😄</p>
+</div>
+
+<!-- Slide 2 -->
+<div class="slide">
+    <h1>What is Memory Management?</h1>
+    <ul>
+        <li>Process of allocating and freeing memory</li>
+        <li>Ensures efficient program execution</li>
+    </ul>
+    <h2>Question:</h2>
+    <p>What happens if memory is not managed properly?</p>
+</div>
+
+<!-- Slide 3 -->
+<div class="slide">
+    <h1>Manual vs Automatic</h1>
+    <ul>
+        <li><b>Manual (C/C++)</b>: malloc(), free()</li>
+        <li><b>Java</b>: Automatic Garbage Collection</li>
+    </ul>
+    <p>Java reduces developer errors</p>
+</div>
+
+<!-- Slide 4 -->
+<div class="slide">
+    <h1>Java Memory Structure</h1>
+    <ul>
+        <li>Stack Memory</li>
+        <li>Heap Memory</li>
+        <li>Method Area (MetaSpace)</li>
+    </ul>
+</div>
+
+<!-- Slide 5 -->
+<div class="slide">
+    <h1>Stack Memory</h1>
+    <ul>
+        <li>Stores local variables</li>
+        <li>Very fast</li>
+        <li>Auto cleaned after method ends</li>
+    </ul>
+</div>
+
+<!-- Slide 6 -->
+<div class="slide">
+    <h1>Heap Memory</h1>
+    <ul>
+        <li>Stores objects</li>
+        <li>Managed by Garbage Collector</li>
+        <li>Shared across threads</li>
+    </ul>
+</div>
+
+<!-- Slide 7 -->
+<div class="slide">
+    <h1>Example</h1>
+    <pre>
+Object obj = new Object();
+    </pre>
+    <ul>
+        <li>obj → Stack</li>
+        <li>Object → Heap</li>
+    </ul>
+</div>
+
+<!-- Slide 8 -->
+<div class="slide">
+    <h1>Object Lifecycle</h1>
+    <ul>
+        <li>Create → Use → Unreachable → Garbage Collected</li>
+    </ul>
+</div>
+
+<!-- Slide 9 -->
+<div class="slide">
+    <h1>Garbage Collection</h1>
+    <ul>
+        <li>Automatically removes unused objects</li>
+        <li>Based on reachability</li>
+    </ul>
+    <h2>Question:</h2>
+    <p>When is an object eligible for GC?</p>
+</div>
+
+<!-- Slide 10 -->
+<div class="slide">
+    <h1>GC Algorithms</h1>
+    <ul>
+        <li>Mark & Sweep</li>
+        <li>Copying</li>
+        <li>Mark & Compact</li>
+    </ul>
+</div>
+
+<!-- Slide 11 -->
+<div class="slide">
+    <h1>Generational GC</h1>
+    <ul>
+        <li>Young Generation</li>
+        <li>Old Generation</li>
+    </ul>
+    <p><b>Key Idea:</b> Most objects die young</p>
+</div>
+
+<!-- Slide 12 -->
+<div class="slide">
+    <h1>Minor vs Major GC</h1>
+    <ul>
+        <li>Minor GC → Fast (young objects)</li>
+        <li>Major GC → Slow (entire heap)</li>
+    </ul>
+</div>
+
+<!-- Slide 13 -->
+<div class="slide">
+    <h1>Why Java is Efficient</h1>
+    <ul>
+        <li>No manual memory management</li>
+        <li>Optimized GC algorithms</li>
+        <li>Prevents memory errors</li>
+    </ul>
+</div>
+
+<!-- Slide 14 -->
+<div class="slide">
+    <h1>Common Issue</h1>
+    <pre>
+List list = new ArrayList();
+while(true) {
+    list.add(new Object());
+}
+    </pre>
+    <p>Leads to OutOfMemoryError</p>
+</div>
+
+<!-- Slide 15 -->
+<div class="slide">
+    <h1>Key Takeaways</h1>
+    <ul>
+        <li>Stack vs Heap</li>
+        <li>GC handles cleanup</li>
+        <li>Objects removed when unreachable</li>
+        <li>Good design still matters</li>
+    </ul>
+</div>
+
+<!-- Navigation -->
+<div class="nav">
+    <button onclick="prevSlide()">Prev</button>
+    <button onclick="nextSlide()">Next</button>
+</div>
+
+<script>
+let slides = document.querySelectorAll(".slide");
+let index = 0;
+
+function showSlide(i) {
+    slides[index].classList.remove("active");
+    index = (i + slides.length) % slides.length;
+    slides[index].classList.add("active");
+}
+
+function nextSlide() {
+    showSlide(index + 1);
+}
+
+function prevSlide() {
+    showSlide(index - 1);
+}
+
+document.addEventListener("keydown", function(e) {
+    if (e.key === "ArrowRight") nextSlide();
+    if (e.key === "ArrowLeft") prevSlide();
+});
+</script>
+
+</body>
+</html>

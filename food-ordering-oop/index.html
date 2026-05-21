@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Ordering OOP System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <main class="app-shell">
+        <section class="order-panel">
+            <div class="brand-row">
+                <div>
+                    <p class="eyebrow">JavaScript OOP Assignment</p>
+                    <h1>BistroFlow</h1>
+                </div>
+                <span class="live-pill">Live Order Demo</span>
+            </div>
+
+            <section class="menu-box">
+                <label for="foodSelect">Choose your food</label>
+                <select id="foodSelect">
+                    <option value="">Select a menu item</option>
+                </select>
+                <p id="itemDescription" class="description">Pick a dish to see its details.</p>
+                <button id="addToCartBtn" type="button">Add to Cart</button>
+            </section>
+
+            <section class="cart-box">
+                <div class="cart-heading">
+                    <h2>Your Cart</h2>
+                    <strong id="cartTotal">₹0</strong>
+                </div>
+                <div id="cartItems" class="cart-items">
+                    <p>Your cart is empty.</p>
+                </div>
+            </section>
+
+            <div class="button-row">
+                <button id="placeOrderBtn" type="button">Place Order</button>
+                <button id="payNowBtn" type="button" disabled>Pay Now</button>
+                <button id="resetBtn" type="button">New Order</button>
+            </div>
+
+            <section class="message-box" id="messageBox">
+                <p id="message">Select a food item to begin.</p>
+            </section>
+        </section>
+
+        <section class="summary-panel">
+            <h2>Order Details</h2>
+            <div class="receipt" id="orderDetails">
+                <p>No order placed yet.</p>
+            </div>
+
+            <h2>Delivery Status</h2>
+            <ol class="status-list" id="statusList"></ol>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

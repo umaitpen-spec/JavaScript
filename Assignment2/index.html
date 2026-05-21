@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Assignment 2 - HTML & CSS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero">
+    <nav class="main-nav">
+      <a href="#cards">Cards</a>
+      <a href="#visibility">Visibility</a>
+      <a href="#buttons">Buttons</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#animation">Animation</a>
+    </nav>
+
+    <div class="hero-content">
+      <p class="eyebrow">HTML & CSS Assignment 2</p>
+      <h1>Responsive layout, hover effects, and animations</h1>
+      <p class="hero-text">
+        This page demonstrates all seven tasks from the assignment in a single clean layout using a separate CSS file.
+      </p>
+      <a class="cta-button" href="#cards">Explore the sections</a>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <section id="cards" class="panel">
+      <div class="section-heading">
+        <p class="section-number">01</p>
+        <div>
+          <h2>Responsive Card Layout</h2>
+          <p>Desktop shows 4 cards, tablet shows 2, and mobile shows 1 card per row.</p>
+        </div>
+      </div>
+
+      <div class="card-grid">
+        <article class="info-card">
+          <span class="card-tag">HTML</span>
+          <h3>Semantic Structure</h3>
+          <p>Using meaningful tags makes layouts easier to understand and maintain.</p>
+        </article>
+        <article class="info-card">
+          <span class="card-tag">CSS</span>
+          <h3>Flexible Grid</h3>
+          <p>Grid adapts smoothly using media queries for desktop, tablet, and mobile screens.</p>
+        </article>
+        <article class="info-card">
+          <span class="card-tag">UI</span>
+          <h3>Clean Design</h3>
+          <p>Balanced spacing, clear hierarchy, and visual contrast improve readability.</p>
+        </article>
+        <article class="info-card">
+          <span class="card-tag">Effects</span>
+          <h3>Interactive States</h3>
+          <p>Hover transitions make the interface feel more engaging and responsive.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="visibility" class="panel">
+      <div class="section-heading">
+        <p class="section-number">02</p>
+        <div>
+          <h2>Hide / Show Elements</h2>
+          <p>The sidebar is visible on larger screens and hidden on mobile devices.</p>
+        </div>
+      </div>
+
+      <div class="visibility-layout">
+        <aside class="desktop-sidebar">
+          <h3>Desktop Sidebar</h3>
+          <p>This box appears on desktop and tablet screens.</p>
+        </aside>
+        <div class="content-box">
+          <h3>Main Content</h3>
+          <p>This content stays visible on every screen size.</p>
+          <p class="mobile-note">On mobile, the sidebar is hidden to save space and keep the layout neat.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="buttons" class="panel">
+      <div class="section-heading">
+        <p class="section-number">03 & 07</p>
+        <div>
+          <h2>Advanced Button Hover + Button Animation</h2>
+          <p>These buttons show color changes, scaling, sliding background, and a pressed effect.</p>
+        </div>
+      </div>
+
+      <div class="button-row">
+        <button class="action-button" type="button">Hover Me</button>
+        <button class="animated-button" type="button">Animated Button</button>
+      </div>
+    </section>
+
+    <section id="gallery" class="panel">
+      <div class="section-heading">
+        <p class="section-number">04</p>
+        <div>
+          <h2>Image Hover Zoom + Overlay</h2>
+          <p>Hover over the image card to zoom the background and reveal overlay text.</p>
+        </div>
+      </div>
+
+      <figure class="image-card">
+        <img src="../images/magazine-city.jpg" alt="City skyline beside the water">
+        <figcaption class="image-overlay">
+          <h3>City Escape</h3>
+          <p>The image zooms in while the overlay fades into view.</p>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <p class="section-number">05</p>
+        <div>
+          <h2>Navigation Menu Hover</h2>
+          <p>The navigation at the top uses a smooth underline animation on hover.</p>
+        </div>
+      </div>
+
+      <div class="nav-demo">
+        <a href="#cards">Responsive Cards</a>
+        <a href="#visibility">Show / Hide</a>
+        <a href="#buttons">Buttons</a>
+        <a href="#gallery">Image Overlay</a>
+        <a href="#animation">Keyframes</a>
+      </div>
+    </section>
+
+    <section id="animation" class="panel">
+      <div class="section-heading">
+        <p class="section-number">06</p>
+        <div>
+          <h2>Multi-Step Animation</h2>
+          <p>The box moves, rotates, changes colour, and scales through 0%, 25%, 50%, 75%, and 100% keyframes.</p>
+        </div>
+      </div>
+
+      <div class="animation-stage">
+        <div class="animated-box"></div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

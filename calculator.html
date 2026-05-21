@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+    <style>
+        .number
+        {
+            align-content: center;
+            height: 80px;
+            width: 100px;
+            font-size: 25px;
+        }
+        .row
+        {
+            display: flex;
+        }
+        #txt
+        {
+            border:solid;
+            width: 390px; 
+            height: 60px; 
+            font-size: 30px;
+            text-align: right;
+        }
+    </style>
+</head>
+<body>
+    <div style="border:solid;width: 400px; height: 425px;">
+        <div> 
+            <input id = "txt" type="text" disabled>
+            <br>
+            </br>
+            <br>
+        </div>
+
+        <div class = "row">
+            <div ><button class = "number">1</button></div>
+            <div><button class = "number">2</button></div>
+            <div><button class = "number">3</button></div>
+            <div><button class = "number">+</button></div>
+        </div>
+        <div class = "row">
+            <div ><button class = "number">4</button></div>
+            <div><button class = "number">5</button></div>
+            <div><button class = "number">6</button></div>
+            <div><button class = "number">-</button></div>
+        </div>
+        <div class = "row">
+            <div ><button class = "number">7</button></div>
+            <div><button class = "number">8</button></div>
+            <div><button class = "number">9</button></div>
+            <div><button class = "number">*</button></div>
+        </div>
+        <div class = "row">
+            <div ><button class = "number">0</button></div>
+            <div><button class = "number">.</button></div>
+            <div><button class = "number">/</button></div>
+            <div><button class = "number">=</button></div>
+        </div>
+    </div>
+</body>
+    <script>
+        const buttons = document.querySelectorAll("button");
+        const txt = document.getElementById("txt");
+
+        let firstNumber = "";
+        let secondNumber = "";
+        let operator = "";
+
+        const operators = ["+", "-", "*", "/"];
+
+        buttons.forEach((btn) => {
+            btn.addEventListener("click", (e) => {
+                const value = e.target.textContent;
+
+                if (!isNaN(value) || value === ".") {
+                    txt.value += value;
+                    return;
+                }
+
+                if (operators.includes(value)) {
+                    if (txt.value === "") {
+                        return;
+                    }
+
+                    firstNumber = txt.value;
+                    operator = value;
+                    txt.value = "";
+                    console.log("First number:", firstNumber);
+                    console.log("Operator:", operator);
+                    return;
+                }
+
+                if (value === "=") {
+                    if (firstNumber === "" || operator === "" || txt.value === "") {
+                        return;
+                    }
+
+                    secondNumber = txt.value;
+                    let result = 0;
+
+                    switch (operator) {
+                        case "+":
+                            result = Number(firstNumber) + Number(secondNumber);
+                            break;
+                        case "-":
+                            result = Number(firstNumber) - Number(secondNumber);
+                            break;
+                        case "*":
+                            result = Number(firstNumber) * Number(secondNumber);
+                            break;
+                        case "/":
+                            result = Number(firstNumber) / Number(secondNumber);
+                            break;
+                    }
+
+                    txt.value = result;
+                    console.log("Second number:", secondNumber);
+                    console.log("Result:", result);
+
+                    firstNumber = "";
+                    secondNumber = "";
+                    operator = "";
+                }
+            });
+        });
+        
+                                                                             
+
+
+    </script>
+</html>
